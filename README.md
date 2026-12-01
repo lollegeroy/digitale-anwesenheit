@@ -130,10 +130,10 @@ Beispiel unter [`config/persons.example.json`](config/persons.example.json):
 
 ```json
 [
-  { "name": "Lena Thalbach",  "role": "Schauspieler" },
-  { "name": "The Holograms",  "role": "Band" },
-  { "name": "Clara Hoffmann", "role": "Orga-Team" },
-  { "name": "Ben Schreiner",  "role": "Technik" }
+  { "name": "Beispiel 01",  "role": "Schauspieler" },
+  { "name": "Beispiel 03",  "role": "Band" },
+  { "name": "Beispiel 04", "role": "Orga-Team" },
+  { "name": "Beispiel 05",  "role": "Technik" }
 ]
 ```
 
@@ -286,3 +286,11 @@ MIT - siehe [LICENSE](LICENSE).
 - Entwicklung: **Ghost**
 - Unterschriften-Library: [szimek/signature_pad](https://github.com/szimek/signature_pad)
 - Icon-Grafik: siehe `assets/icon-original.png`
+
+## PHP-Version für Apache und Raspberry Pi
+
+Die neue PHP-/SQLite-Version und die Einrichtungs-, Migrations- und Sicherheitshinweise befinden sich unter [`php/README.md`](php/README.md). Die bisherige Python-Version bleibt im Repository erhalten.
+
+## Docker auf dem Raspberry Pi
+
+Eine ARM64-fähige Docker-/Compose-Konfiguration mit persistentem SQLite-Volume und optionaler Host-Abschaltung ist in [`docker/README.md`](docker/README.md) beschrieben.

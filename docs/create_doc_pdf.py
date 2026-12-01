@@ -404,10 +404,10 @@ def build_pdf():
     json_example = (
         '<font face="Courier" size="9">'
         '[<br/>'
-        '&nbsp;&nbsp;{ "name": "Lena Thalbach",&nbsp;&nbsp;"role": "Schauspieler" },<br/>'
-        '&nbsp;&nbsp;{ "name": "The Holograms",&nbsp;&nbsp;"role": "Band" },<br/>'
-        '&nbsp;&nbsp;{ "name": "Clara Hoffmann", "role": "Orga-Team" },<br/>'
-        '&nbsp;&nbsp;{ "name": "Ben Schreiner",&nbsp;&nbsp;"role": "Technik" }<br/>'
+        '&nbsp;&nbsp;{ "name": "Beispiel 01",&nbsp;&nbsp;"role": "Schauspieler" },<br/>'
+        '&nbsp;&nbsp;{ "name": "Beispiel 03",&nbsp;&nbsp;"role": "Band" },<br/>'
+        '&nbsp;&nbsp;{ "name": "Beispiel 04", "role": "Orga-Team" },<br/>'
+        '&nbsp;&nbsp;{ "name": "Beispiel 05",&nbsp;&nbsp;"role": "Technik" }<br/>'
         ']'
         '</font>'
     )
@@ -455,10 +455,10 @@ def build_pdf():
 
     roles_data = [
         ["Rolle", "Anzahl", "Beispiele"],
-        ["Schauspieler", "15", "Lena Thalbach, Max Simon, Jonas Weber ..."],
-        ["Band", "8", "The Holograms, Stage Lights, Midnight Echo ..."],
-        ["Orga-Team", "7", "Clara Hoffmann, David Kr\u00fcger, Laura Stein ..."],
-        ["Technik", "7", "Ben Schreiner, Backline Crew, Sound Factory ..."],
+        ["Schauspieler", "15", "Beispiel 01, Beispiel 02, Beispiel 07 ..."],
+        ["Band", "8", "Beispiel 03, Beispiel 15, Beispiel 16 ..."],
+        ["Orga-Team", "7", "Beispiel 04, Beispiel 21, Beispiel 22 ..."],
+        ["Technik", "7", "Beispiel 05, Beispiel 06, Beispiel 30 ..."],
     ]
     roles_table = Table(roles_data, colWidths=[3.5 * cm, 2 * cm, content_width - 5.5 * cm])
     roles_table.setStyle(TableStyle([
@@ -477,7 +477,7 @@ def build_pdf():
         ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
         ("LEFTPADDING", (0, 0), (-1, -1), 8),
     ]))
-    story.append(roles_table)
+    story.append(KeepTogether(roles_table))
     story.append(Spacer(1, 6 * mm))
 
     story.append(Paragraph("Schritt-f\u00fcr-Schritt: JSON anpassen", st["h2"]))

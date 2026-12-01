@@ -93,10 +93,12 @@ def create_pdf_from_json(
                     if not original_width or not original_height:
                         raise ValueError("Ungültige Bildgröße")
 
-                    # Zielhöhe im PDF
-                    target_height = 40
-                    aspect_ratio = original_width / original_height
-                    target_width = target_height * aspect_ratio
+                    # Das Bild muss in beide Abmessungen der Tabellenzelle passen.
+                    # Insbesondere Handy-Canvases können sehr breit sein.
+                    max_width, max_height = 86, 40
+                    scale = min(max_width / original_width, max_height / original_height)
+                    target_width = original_width * scale
+                    target_height = original_height * scale
 
                     # Neu speichern
                     clean_buffer = BytesIO()
@@ -130,7 +132,7 @@ def create_pdf_from_json(
 
             table_data.append(row)
 
-        col_widths = [150, 70, 70, 70, 70, 110]
+        col_widths = [110, 58, 58, 58, 58, 94]
 
         table = Table(
             table_data,
@@ -144,7 +146,7 @@ def create_pdf_from_json(
             ("ALIGN", (0, 0), (-1, -1), "CENTER"),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-            ("FONTSIZE", (0, 0), (-1, 0), 12),
+            ("FONTSIZE", (0, 0), (-1, 0), 8),
             ("FONTSIZE", (0, 1), (-1, -1), 10),
             ("BOTTOMPADDING", (0, 0), (-1, 0), 8),
             ("BACKGROUND", (0, 1), (-1, -1), colors.beige),

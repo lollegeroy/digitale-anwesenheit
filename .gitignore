@@ -52,3 +52,27 @@ desktop.ini
 # Logs
 # ==============================
 *.log
+
+php/vendor/
+php/var/
+
+# Private Laufzeitdaten und lokale Exporte
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.xlsx
+*.xls
+.env
+.env.*
+!.env.example
+backups/
+*.pem
+*.key
+*.xlsm
+*.csv
+*.tsv
+*.pdf
+!docs/Anwesenheit_Dokumentation.pdf
